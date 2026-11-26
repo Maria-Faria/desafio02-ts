@@ -1,21 +1,46 @@
-import { Field, Image, Input } from "@chakra-ui/react";
+import { Field, Image, Input, InputGroup } from "@chakra-ui/react";
+import React, { useState } from "react";
 
 interface IInputForm {
 	label: string
 	placeholder: string
 	type?: string 
-	icon?: string
+	startIcon?: string
+  endIcon?: string
+  maxLength?: number
+  value?: string
+  required?: boolean
+  onChange?: (e: React.ChangeEvent<HTMLInputElement>) => void 
+  onClick?: () => void
 }
 
-export const InputForm = ({ label, placeholder, type, icon }: IInputForm) => {
+export const InputForm = ({ label, placeholder, type, startIcon, endIcon, onChange, onClick, maxLength, value, required }: IInputForm) => {
+  const [ showPassword, setShowPassword ] = useState(false);
+
+  const isPassword = type === "password";
+  const currentType = isPassword && showPassword ? "text" : type;
+
   return (
-    <Field.Root>
+    <Field.Root required={required}>
       <Field.Label fontSize="14px" fontWeight="semibold">
         {label}
+        <Field.RequiredIndicator />
       </Field.Label>
-      <Input placeholder={placeholder} type={type}>
-				<Image src=""/>
-			</Input>
+      <InputGroup 
+        startElement={ startIcon ? <Image src={startIcon} boxSize="24px"/> : undefined }
+        endElement={ endIcon ? <Image src={endIcon} boxSize="24px" cursor={isPassword ? "pointer" : ""} onClick={() => isPassword && setShowPassword(!showPassword)}/> : undefined}
+      >
+        <Input 
+          placeholder={placeholder} 
+          type={currentType} 
+          border="1px solid" 
+          borderColor="#DCE4EF" 
+          maxLength={maxLength}
+          value={value}
+          _focus={{borderColor: "#2563EB", outline: "none"}} 
+          onChange={onChange}  
+        />
+      </InputGroup>
     </Field.Root>
   );
 };

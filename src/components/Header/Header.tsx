@@ -12,11 +12,9 @@ export const Header  = ({ username }: IHeader) => {
       zIndex='sticky'
       bg='#082249'
       height='72px'
-      padding='15px'
+      padding='30px'
       justify='space-between'
       alignItems='center'
-      border='1px solid'
-      borderColor='#FFFFFF'
     >
       <Flex 
         width='150px'
