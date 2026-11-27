@@ -1,15 +1,38 @@
-import { Box, Field, Flex, Input, Text } from "@chakra-ui/react";
+import { Box, Flex, Image, Text } from "@chakra-ui/react";
 import { InputForm } from "../InputForm/InputForm";
 import { ButtonForm } from "../Button/ButtonForm";
-import { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { CpfFormat } from "../../utils/CpfFormat";
 import { login } from "../../services/login";
+import { api } from "../../api";
+
+interface IUserData {
+  cpf: string
+  password: string
+  name: string
+}
 
 export const LoginForm = () => {
-	const [cpf, setCpf] = useState('');
+	const [cpf, setCpf] = useState<string>('');
+  const [ userData, setUserData ] = useState<null | IUserData>();
+
+  useEffect(() => {
+    const getData = async() => {
+      const data: any | IUserData = await api;
+
+      setUserData(data);
+    }
+
+    getData();
+  });
 
   return (
-    <Flex as="form" onSubmit={login}
+    <Flex as="form" onSubmit={
+        async(e: React.FormEvent) => {
+          e.preventDefault();
+          await login(cpf)
+        }
+      }
       width="480px"
       padding="10"
       borderRadius="16px"
@@ -37,6 +60,8 @@ export const LoginForm = () => {
 
 			<Flex direction="column" gap="2.5">
 				<ButtonForm text="Entrar" type="submit"/>	
+
+        {/* {userData === null || userData === undefined && <Image src="/loading.gif" width="80px" height="100px" alignSelf="center"/>} */}
 				
 				<Text 
 					alignSelf="center" 

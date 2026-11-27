@@ -1,9 +1,10 @@
 import { Button } from "@chakra-ui/react"
+import { MouseEventHandler } from "react"
 
 interface IButtonForm {
 	text: string
 	type?: "button" | "submit" | "reset"
-	onClick?: () => void
+	onClick?: () => MouseEventHandler
 }
 
 export const ButtonForm = ({ text, type, onClick }: IButtonForm) => {
