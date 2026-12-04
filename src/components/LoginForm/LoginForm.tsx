@@ -1,40 +1,31 @@
 import { Box, Flex, Image, Text } from "@chakra-ui/react";
 import { InputForm } from "../InputForm/InputForm";
 import { ButtonForm } from "../Button/ButtonForm";
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import { CpfFormat } from "../../utils/CpfFormat";
 import { login } from "../../services/login";
-import { api } from "../../api";
-
-interface IUserData {
-  cpf: string
-  password: string
-  name: string
-}
 
 export const LoginForm = () => {
 	const [cpf, setCpf] = useState<string>('');
-  const [ userData, setUserData ] = useState<null | IUserData>();
+  const [password, setPassword] = useState<string>('');
+  const [isLoading, setIsLoading] = useState<boolean>(false);
 
-  useEffect(() => {
-    const getData = async() => {
-      const data: any | IUserData = await api;
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setIsLoading(true);
 
-      setUserData(data);
+    try {
+      await login(cpf, password);
+    } finally {
+      setIsLoading(false);
     }
-
-    getData();
-  });
+  };
 
   return (
-    <Flex as="form" onSubmit={
-        async(e: React.FormEvent) => {
-          e.preventDefault();
-          await login(cpf)
-        }
-      }
-      width="480px"
-      padding="10"
+    <Flex as="form" onSubmit={handleSubmit}
+      width="100%"
+      maxWidth="480px"
+      padding={{ base: "6", sm: "10" }}
       borderRadius="16px"
       bg="white"
       border="1px solid"
@@ -55,13 +46,13 @@ export const LoginForm = () => {
 
       <Flex direction="column" gap="4">
         <InputForm label="CPF" placeholder="000.000.000-00" startIcon="/icons/cpf.svg" onChange={(e) => setCpf(CpfFormat(e.target.value))} maxLength={14} value={cpf} required/>
-        <InputForm label="Senha" placeholder="●●●●●●●●" type="password" startIcon="/icons/senha.svg" endIcon="/icons/olho.svg" required/>
+        <InputForm label="Senha" placeholder="●●●●●●●●" type="password" startIcon="/icons/senha.svg" endIcon="/icons/olho.svg" endIconHidden="/icons/olho-riscado.svg" onChange={(e) => setPassword(e.target.value)} value={password} required/>
       </Flex>
 
 			<Flex direction="column" gap="2.5">
 				<ButtonForm text="Entrar" type="submit"/>	
 
-        {/* {userData === null || userData === undefined && <Image src="/loading.gif" width="80px" height="100px" alignSelf="center"/>} */}
+        {isLoading && <Image src="/loading.gif" width="80px" height="100px" alignSelf="center"/>}
 				
 				<Text 
 					alignSelf="center" 

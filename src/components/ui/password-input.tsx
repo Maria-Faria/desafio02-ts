@@ -18,6 +18,11 @@ import {
 } from "@chakra-ui/react"
 import * as React from "react"
 import { LuEye, LuEyeOff } from "react-icons/lu"
+import type { IconBaseProps } from "react-icons"
+
+// react-icons 5 retorna ReactNode e TS < 5.1 exige JSX.Element para componentes JSX
+const EyeIcon = LuEye as unknown as (p: IconBaseProps) => JSX.Element
+const EyeOffIcon = LuEyeOff as unknown as (p: IconBaseProps) => JSX.Element
 
 export interface PasswordVisibilityProps {
   /**
@@ -52,7 +57,7 @@ export const PasswordInput = React.forwardRef<
     defaultVisible,
     visible: visibleProp,
     onVisibleChange,
-    visibilityIcon = { on: <LuEye />, off: <LuEyeOff /> },
+    visibilityIcon = { on: <EyeIcon />, off: <EyeOffIcon /> },
     ...rest
   } = props
 

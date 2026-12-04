@@ -7,6 +7,7 @@ interface IInputForm {
 	type?: string 
 	startIcon?: string
   endIcon?: string
+  endIconHidden?: string
   maxLength?: number
   value?: string
   required?: boolean
@@ -14,11 +15,13 @@ interface IInputForm {
   onClick?: () => void
 }
 
-export const InputForm = ({ label, placeholder, type, startIcon, endIcon, onChange, onClick, maxLength, value, required }: IInputForm) => {
+export const InputForm = ({ label, placeholder, type, startIcon, endIcon, endIconHidden, onChange, onClick, maxLength, value, required }: IInputForm) => {
   const [ showPassword, setShowPassword ] = useState(false);
 
   const isPassword = type === "password";
   const currentType = isPassword && showPassword ? "text" : type;
+  const currentEndIcon = isPassword && !showPassword && endIconHidden ? endIconHidden : endIcon;
+  const endIconAlt = isPassword ? (showPassword ? "Ocultar senha" : "Mostrar senha") : "";
 
   return (
     <Field.Root required={required}>
@@ -28,7 +31,7 @@ export const InputForm = ({ label, placeholder, type, startIcon, endIcon, onChan
       </Field.Label>
       <InputGroup 
         startElement={ startIcon ? <Image src={startIcon} boxSize="24px"/> : undefined }
-        endElement={ endIcon ? <Image src={endIcon} boxSize="24px" cursor={isPassword ? "pointer" : ""} onClick={() => isPassword && setShowPassword(!showPassword)}/> : undefined}
+        endElement={ currentEndIcon ? <Image src={currentEndIcon} alt={endIconAlt} boxSize="24px" cursor={isPassword ? "pointer" : ""} onClick={() => isPassword && setShowPassword(!showPassword)}/> : undefined}
       >
         <Input 
           placeholder={placeholder} 
