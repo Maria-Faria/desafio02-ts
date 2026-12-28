@@ -1,6 +1,6 @@
-import { login } from "./login"
+import { login } from "./login";
 
-describe('login', () => {
+describe("login", () => {
 
   const mockAlert = jest.fn()
   window.alert = mockAlert

@@ -63,7 +63,7 @@ export const LoginPage = () => {
 			<Flex direction="column" gap="2.5">
         { error && <Text color="red.500" fontSize="14px">{error}</Text>}
 
-				<ButtonForm text="Entrar" type="submit"/>	
+				<ButtonForm text="Entrar" type="submit"/>
 				
 				<Text 
 					alignSelf="center" 

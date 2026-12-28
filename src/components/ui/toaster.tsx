@@ -8,6 +8,16 @@ import {
   Toast,
   createToaster,
 } from "@chakra-ui/react"
+import type { ReactNode } from "react"
+
+// @ark-ui/react/toast nao resolve com moduleResolution "node"; tipo local minimo
+interface IToastItem {
+  type?: string
+  title?: ReactNode
+  description?: ReactNode
+  action?: { label: ReactNode }
+  closable?: boolean
+}
 
 export const toaster = createToaster({
   placement: "bottom-end",
@@ -18,7 +28,7 @@ export const Toaster = () => {
   return (
     <Portal>
       <ChakraToaster toaster={toaster} insetInline={{ mdDown: "4" }}>
-        {(toast) => (
+        {(toast: IToastItem) => (
           <Toast.Root width={{ md: "sm" }}>
             {toast.type === "loading" ? (
               <Spinner size="sm" color="blue.solid" />
