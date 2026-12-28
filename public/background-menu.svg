@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="260" height="700" viewBox="0 0 260 700" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Fundo azul muito claro do menu lateral MeuBanco">
+  <defs>
+    <linearGradient id="sidebarBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F3F8FF"/>
+      <stop offset="0.67" stop-color="#F1F7FE"/>
+      <stop offset="1" stop-color="#EDF5FE"/>
+    </linearGradient>
+    <linearGradient id="waveBlue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#E4EFFD"/>
+      <stop offset="1" stop-color="#DCEAFB"/>
+    </linearGradient>
+    <linearGradient id="waveLight" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#E0EDFC"/>
+      <stop offset="1" stop-color="#D7E7FA"/>
+    </linearGradient>
+  </defs>
+  <rect width="260" height="700" fill="url(#sidebarBg)"/>
+  <path d="M0 700 V596 C58 538 125 505 260 482 V700 Z" fill="url(#waveBlue)"/>
+  <path d="M0 700 C53 632 107 623 170 619 C209 617 238 627 260 642 V700 Z" fill="url(#waveLight)" fill-opacity="0.75"/>
+  <path d="M259.5 0 V700" fill="none" stroke="#E3ECF8" stroke-width="1"/>
+</svg>

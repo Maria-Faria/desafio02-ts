@@ -1,13 +1,13 @@
 import { Button, Flex, IconButton, Image, Text } from "@chakra-ui/react"
-import { useContext } from "react";
-import { AppContext } from '../../App';
+import { useAuth } from "../AuthContext"
 
 interface IHeader {
   username?: string
 }
 
 export const Header  = ({ username }: IHeader) => {
-  const context = useContext(AppContext);
+
+const { user } = useAuth();
 
   return(
     <Flex 
@@ -29,8 +29,8 @@ export const Header  = ({ username }: IHeader) => {
         <Text fontSize='lg' fontWeight='bold'>DIO BANK</Text>    
       </Flex>
 
-      {username && (
-        <Flex width='150px' justify='space-between'>
+      {user && (
+        <Flex width='20%' gap='10px' alignItems='center'>
           <IconButton
             aria-label="Notificações"
             variant='plain'
@@ -39,7 +39,9 @@ export const Header  = ({ username }: IHeader) => {
             <Image src="/icons/notificacoes.svg" width='24px' height='24px'/>
           </IconButton>
 
-          <Flex width='45%' justify='center'>
+          <Text>|</Text>
+
+          <Flex width='100%' gap="8px" alignItems="center">
             <Button
               rounded='full'
               bg='whiteAlpha.400'
@@ -49,16 +51,12 @@ export const Header  = ({ username }: IHeader) => {
               px='0'
               minW='0'
             >
-              <Text fontSize='sm'>{username}</Text>
+              <Image src="/icons/user.png" width='30px' height='30px'/>
             </Button>
+            <Text fontSize='sm' cursor='pointer'>
+              {user.name}
+            </Text>
 
-            <IconButton
-              aria-label="Informações do perfil"
-              variant='plain'
-              size='md'
-            >
-              <Image src="/icons/seta-baixo.svg" width='20px' height='20px'/>
-            </IconButton>
           </Flex>
 
         </Flex>
