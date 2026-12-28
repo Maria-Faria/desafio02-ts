@@ -2,6 +2,8 @@ import { Field, Image, Input, InputGroup } from "@chakra-ui/react";
 import React, { useState } from "react";
 
 interface IInputForm {
+  labelColor?: string
+  placeholderColor?: string
 	label: string
 	placeholder: string
 	type?: string 
@@ -14,7 +16,7 @@ interface IInputForm {
   onClick?: () => void
 }
 
-export const InputForm = ({ label, placeholder, type, startIcon, endIcon, onChange, onClick, maxLength, value, required }: IInputForm) => {
+export const InputForm = ({ label, labelColor, placeholder, placeholderColor, type, startIcon, endIcon, onChange, onClick, maxLength, value, required }: IInputForm) => {
   const [ showPassword, setShowPassword ] = useState(false);
 
   const isPassword = type === "password";
@@ -22,7 +24,7 @@ export const InputForm = ({ label, placeholder, type, startIcon, endIcon, onChan
 
   return (
     <Field.Root required={required}>
-      <Field.Label fontSize="14px" fontWeight="semibold">
+      <Field.Label fontSize="16px" fontWeight="semibold" color={labelColor}>
         {label}
         <Field.RequiredIndicator />
       </Field.Label>
@@ -32,6 +34,7 @@ export const InputForm = ({ label, placeholder, type, startIcon, endIcon, onChan
       >
         <Input 
           placeholder={placeholder} 
+          _placeholder={{ color: placeholderColor }}
           type={currentType} 
           border="1px solid" 
           borderColor="#DCE4EF" 
