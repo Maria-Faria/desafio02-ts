@@ -1,10 +1,14 @@
 import { Button, Flex, IconButton, Image, Text } from "@chakra-ui/react"
+import { useContext } from "react";
+import { AppContext } from '../../App';
 
 interface IHeader {
   username?: string
 }
 
 export const Header  = ({ username }: IHeader) => {
+  const context = useContext(AppContext);
+
   return(
     <Flex 
       position='sticky'
