@@ -5,36 +5,12 @@ import {
 
 import { Header } from './components/Header/Header';
 
-<<<<<<< HEAD
-import { BrowserRouter, Route, Routes } from "react-router-dom";
-import Home from "./pages/Home";
-import Account from "./pages/Account";
-import { Layout } from "./components/Layout";
-import InfoAccount from "./pages/InfoAccount";
-import { createContext } from "react";
 
-interface IAppContext {
-  user: string;
-}
-
-export const AppContext =  createContext({} as IAppContext);
-
-const AppContextProvider = ( {children}: any ) => {
-  const user = 'Maria';
-
-  return (
-    <AppContext.Provider value={{ user }}>
-      { children }
-    </AppContext.Provider>
-  )
-};
-=======
 import { LoginPage } from './pages/LoginPage';
 import { AuthProvider, useAuth } from './components/AuthContext';
 import { BrowserRouter, Navigate, Outlet, Route, Routes } from 'react-router-dom';
 import { HomePage } from './pages/HomePage';
 import { UserProfile } from './pages/UserProfile';
->>>>>>> 2a26ddfc497a087f11de73525ba3a534f3c8fc9a
 
 function App() {
   const ProtectedRoute = () => {
@@ -49,19 +25,7 @@ function App() {
   }
 
   return (
-<<<<<<< HEAD
-    <BrowserRouter >
-      <AppContextProvider>
-        <Layout>
-          <Routes >
-            <Route path="/" element={<Home />} />
-            <Route path="/conta/:id" element={<Account />} />
-            <Route path="/infoconta" element={<InfoAccount />}/>
-            <Route path="*" element={<h1>Rota não encontrada</h1>} />
-          </Routes>
-        </Layout>
-      </AppContextProvider>
-=======
+
     <BrowserRouter>
       <AuthProvider>
         <Flex   
@@ -88,7 +52,6 @@ function App() {
           </Center>
         </Flex >
       </AuthProvider>
->>>>>>> 2a26ddfc497a087f11de73525ba3a534f3c8fc9a
     </BrowserRouter>
   );
 }

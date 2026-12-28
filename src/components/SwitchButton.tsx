@@ -12,19 +12,18 @@ export const SwitchButton = ({ icon, text, on, onChange, disabled }: ISwitchButt
   return (
     <Switch.Root
       checked={on}
-      onCheckedChange={(e) => onChange(e.checked)}
+      onCheckedChange={(e: any) => onChange(e.checked)}
       disabled={disabled}
       size="lg"
       display="flex"
       w="full"
       justifyContent="space-between"
-      p="3"
     >
       <Switch.HiddenInput />
 
       <HStack gap="4">
         <Image src={icon} boxSize="24px"/>
-        <Switch.Label>{text}</Switch.Label>
+        <Switch.Label fontSize="16px" color="#0F172A" fontWeight="semibold">{text}</Switch.Label>
       </HStack>
 
       <Switch.Control _checked={{ bg: "#0042B4"}}>

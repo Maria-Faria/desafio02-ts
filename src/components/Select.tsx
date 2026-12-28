@@ -12,16 +12,20 @@ export const Select = ({ value, onChange }: LanguageSelectProps) => {
     <HStack justifyContent="space-between">
       <HStack gap="4">
         <Image src="/icons/world.png" boxSize="24px"/>
-        <Text>Idioma</Text>
+        <Text fontSize="16px" color="#0F172A" fontWeight="semibold">Idioma</Text>
       </HStack>
 
-      <NativeSelect.Root width="280px">
+      <NativeSelect.Root width="280px" >
         <NativeSelect.Field
           aria-label="Idioma"
           value={value}
           onChange={(e) => onChange(e.currentTarget.value as Language)}
           borderColor="#DCE4EF"
           borderRadius="8px"
+          css={{
+            colorScheme: "light",
+            "& > option": { bg: "white"}
+          }}
         >
           <option value="pt">Português</option>
           <option value="en">Inglês</option>

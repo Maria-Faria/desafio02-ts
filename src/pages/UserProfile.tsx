@@ -8,6 +8,7 @@ import { ItemAccount } from "../components/ItemAccount";
 import { SwitchButton } from "../components/SwitchButton";
 import { Language, Select } from "../components/Select";
 
+
 type Items = {
   icon: string
   text: string
@@ -41,9 +42,9 @@ export const UserProfile = () => {
 
   const [name, setName] = useState(user?.name || '');
   const [cpf, setCpf] = useState(user?.cpf || '');
-  const [email, setEmail] = useState('');
-  const [phone, setPhone] = useState('');
-  const [ birthDate, setBirthDate ] = useState('');
+  const [email, setEmail] = useState(user?.email || '');
+  const [phone, setPhone] = useState(user?.phone || '');
+  const [ birthDate, setBirthDate ] = useState(user?.birthDate || '');
 
   const [ preferences, setPreferences] = useState<Preferences>({
     notifications: true,
@@ -60,13 +61,13 @@ export const UserProfile = () => {
     <Flex width="100%" alignSelf="stretch">
       <SideMenu />
 
-      <Flex width="100%" padding="32px" color="#082249" direction="column">
+      <Flex as="form" width="100%" padding="32px" color="#082249" direction="column" gap="32px">
         <Flex direction="column">
           <Text fontSize="36px" fontWeight="bold">Meu perfil</Text>
           <Text>Gerencie suas informações pessoais e preferências.</Text>
         </Flex>
 
-        <Flex width="100%" height="132px" bg="white" borderRadius="16px" border="1px solid #DCE4EF" marginTop="32px" padding="24px" alignItems="center" gap="8px">
+        <Flex width="100%" height="132px" bg="white" borderRadius="16px" border="1px solid #DCE4EF" padding="24px" alignItems="center" gap="8px">
           <Box width="92px" height="92px" borderRadius="50%" bg="#DCE4EF" marginRight="24px">
             <Image src="icons/user-dark.png"/>
           </Box>
@@ -94,7 +95,7 @@ export const UserProfile = () => {
           </Button>
         </Flex>
 
-        <Flex width="100%" paddingTop="32px" gap="16px">
+        <Flex width="100%"  gap="16px">
           <Flex 
             width="50%" 
             height="auto" 
@@ -115,6 +116,7 @@ export const UserProfile = () => {
                 startIcon="/icons/usuario.png" 
                 labelColor="#0F172A"
                 placeholderColor="#334155"
+                value={name}
               />
 
               <InputForm 
@@ -206,6 +208,8 @@ export const UserProfile = () => {
               </Flex>
           </Flex>
         </Flex>
+
+        <Button bg="#0240AD" color="white" borderRadius="8px" height="48px" fontSize="16px" fontWeight="bold" cursor="pointer" type="submit">Salvar alterações</Button>      
       </Flex>
     </Flex>
   )
