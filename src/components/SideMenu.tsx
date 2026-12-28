@@ -1,4 +1,4 @@
-import { Box, Flex, Image, Text } from "@chakra-ui/react"
+import { Flex, Image, Text } from "@chakra-ui/react"
 import { MenuIcon } from "./MenuIcon"
 import { useState } from "react"
 import { useAuth } from "./AuthContext"

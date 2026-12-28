@@ -1,4 +1,4 @@
-import { Flex, Icon, Image, Text } from "@chakra-ui/react"
+import { Flex, Image, Text } from "@chakra-ui/react"
 
 interface IMenuIcon {
   icon: string

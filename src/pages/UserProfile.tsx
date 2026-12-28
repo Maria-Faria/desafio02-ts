@@ -116,6 +116,7 @@ export const UserProfile = () => {
                 startIcon="/icons/usuario.png" 
                 labelColor="#0F172A"
                 placeholderColor="#334155"
+                onChange={(e) => setName(e.target.value)}
                 value={name}
               />
 

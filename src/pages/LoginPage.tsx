@@ -1,4 +1,4 @@
-import { Box, Field, Flex, Input, Text } from "@chakra-ui/react";
+import { Box, Flex, Text } from "@chakra-ui/react";
 import { ButtonForm } from "../components/Button/ButtonForm";
 import { FormEvent, useState } from "react";
 import { CpfFormat } from "../utils/CpfFormat";
